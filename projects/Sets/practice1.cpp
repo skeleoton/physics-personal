@@ -17,23 +17,22 @@ int main() {
 	std::cout<< "Columns: " << columns << '\n';
 	
 	int both = rows * columns;
-	std::vector<std::vector<int>> element(both, std::vector<int>(2));
+	std::vector<std::vector<int>> element(rows, std::vector<int>(columns));
 	
 	std::cout<< "Your matrix has " << both << " elements!\n";
 	
-	for (int i=0; i<both; i++) {
-		std::cout<<"Row value for element "<<i<<": ";
-		std::cin>>rowvalue;
-
-		std::cout<<"Column value for element "<<i<<": ";
-		std::cin>>columnvalue;
-
-		element[i][0]=rowvalue;
-		element[i][1]=columnvalue;
+	for (int i=0; i< rows; i++) {
+		for (int j=0; j < columns; j++) {
+			std::cout<<"Value for row " << i << ", column "<< j <<": ";
+			std::cin >> element[i][j];
+		}
 	}
 
-	for (int i=0; i < element.size(); i++) {
-		std::cout<<element[i][0] <<" "<< element[i][1] << '\n';
+	for (int i=0; i< rows; i++) {
+		for (int j=0; j < columns; j++) {
+			std::cout<<element[i][j]<<" ";
+		}
+		std::cout<<'\n';
 	}
 
 	return 0;
